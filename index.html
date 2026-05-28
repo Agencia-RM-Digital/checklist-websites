@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Checklist de entrega de sites · RM Digital</title>
+<meta name="description" content="Checklist interno da RM Digital. Use antes de entregar qualquer site para o cliente." />
+<link rel="icon" href="assets/Logo.svg" />
+
+<style>
+/* ============================================================
+   Tokens (subset of RM Digital design system, inlined)
+   ============================================================ */
+@font-face {
+  font-family: "Geist";
+  src: url("assets/fonts/Geist-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("assets/fonts/Geist-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap");
+
+:root {
+  --rm-ink:        #000a13;
+  --rm-paper:      #e6e9ec;
+  --rm-navy:       #00203f;
+  --rm-blue:       #037ff0;
+  --rm-blue-50:    #e6f2fe;
+  --rm-blue-100:   #cce5fd;
+  --rm-blue-600:   #0269c8;
+  --rm-blue-700:   #014e95;
+
+  --rm-gray-50:    #f5f5f5;
+  --rm-gray-100:   #e6e9ec;
+  --rm-gray-200:   #dddfe2;
+  --rm-gray-300:   #ccd2d9;
+  --rm-gray-400:   #9aa3ad;
+  --rm-gray-500:   #6b7280;
+  --rm-gray-600:   #474747;
+
+  --rm-success:    #16a34a;
+
+  --rm-font: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ============================================================
+   Reset & base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--rm-font);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--rm-gray-600);
+  background: var(--rm-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font-family: inherit; }
+a { color: var(--rm-blue); }
+
+/* ============================================================
+   Topbar
+   ============================================================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(230, 233, 236, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rm-gray-300);
+}
+.topbar__inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px clamp(20px, 5vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.topbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--rm-ink);
+}
+.topbar__brand img {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+.topbar__meta {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--rm-gray-500);
+}
+.topbar__meta b {
+  color: var(--rm-blue);
+  font-weight: 600;
+}
+
+/* ============================================================
+   Hero / page header
+   ============================================================ */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 72px) clamp(20px, 5vw, 40px) 120px;
+}
+.hero {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rm-blue);
+  margin-bottom: 18px;
+}
+.eyebrow .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--rm-blue);
+}
+.hero h1 {
+  font-family: var(--rm-font);
+  font-weight: 800;
+  color: var(--rm-ink);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-size: clamp(36px, 6vw, 56px);
+  margin: 0 0 12px;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+.hero h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 72px;
+  background: var(--rm-blue);
+}
+.hero p.lead {
+  font-size: clamp(16px, 1.6vw, 18px);
+  font-weight: 300;
+  color: var(--rm-gray-600);
+  max-width: 56ch;
+  margin: 18px 0 0;
+  text-wrap: pretty;
+}
+
+/* ============================================================
+   Progress card (sticky inside page flow)
+   ============================================================ */
+.progress {
+  background: #fff;
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 1px 2px rgba(0, 10, 19, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+.progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.progress__count {
+  font-weight: 800;
+  font-size: 28px;
+  color: var(--rm-ink);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-feature-settings: "tnum";
+}
+.progress__count .total { color: var(--rm-gray-400); font-weight: 800; }
+.progress__label {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--rm-gray-600);
+}
+.progress__pct {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rm-blue);
+  letter-spacing: 0.04em;
+  font-feature-settings: "tnum";
+}
+.progress__bar {
+  position: relative;
+  height: 8px;
+  background: var(--rm-gray-200);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress__bar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--rm-blue);
+  border-radius: 999px;
+  transition: width 0.35s cubic-bezier(.4,.0,.2,1);
+}
+.progress.is-complete .progress__bar__fill { background: var(--rm-success); }
+.progress.is-complete .progress__pct { color: var(--rm-success); }
+
+/* ============================================================
+   Sections grid
+   ============================================================ */
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(0, 10, 19, 0.04);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+.section.is-complete {
+  background: #fbfdff;
+  box-shadow: 0 1px 2px rgba(0, 10, 19, 0.04), inset 0 0 0 1.5px var(--rm-blue);
+}
+
+.section__head {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 22px 24px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--rm-font);
+  color: var(--rm-ink);
+}
+.section__head:hover { background: rgba(3, 127, 240, 0.03); }
+.section__head:focus-visible {
+  outline: 2px solid var(--rm-blue);
+  outline-offset: -3px;
+}
+
+.section__num {
+  font-weight: 800;
+  font-size: 20px;
+  font-feature-settings: "tnum";
+  color: var(--rm-gray-400);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  min-width: 28px;
+}
+.section.is-complete .section__num { color: var(--rm-blue); }
+
+.section__title {
+  font-weight: 700;
+  font-size: clamp(17px, 1.8vw, 20px);
+  color: var(--rm-ink);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.section__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--rm-gray-100);
+  color: var(--rm-gray-600);
+  border: 1px solid var(--rm-gray-300);
+  font-feature-settings: "tnum";
+  white-space: nowrap;
+}
+.section.is-complete .section__badge {
+  background: #dcfce7;
+  color: #166534;
+  border-color: transparent;
+}
+.section__badge .check {
+  display: none;
+  width: 12px;
+  height: 12px;
+}
+.section.is-complete .section__badge .check { display: inline-block; }
+
+.section__chev {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rm-gray-500);
+  border: 1px solid var(--rm-gray-300);
+  background: #fff;
+  transition: transform 0.25s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.section.is-open .section__chev {
+  transform: rotate(180deg);
+  color: var(--rm-blue);
+  border-color: var(--rm-blue);
+}
+.section__chev svg { width: 12px; height: 12px; display: block; }
+
+/* Items panel */
+.section__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.section.is-open .section__panel { grid-template-rows: 1fr; }
+.section__panel__inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 4px 24px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rm-gray-200);
+}
+.item:first-child {
+  border-top: 1px dashed var(--rm-gray-300);
+  padding-top: 18px;
+  margin-top: 4px;
+}
+
+/* Custom checkbox */
+.item__check {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.item__check input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.item__check__box {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: #fff;
+  border: 1.5px solid var(--rm-gray-300);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.item__check input:hover + .item__check__box {
+  border-color: var(--rm-blue);
+}
+.item__check input:focus-visible + .item__check__box {
+  box-shadow: 0 0 0 4px rgba(3, 127, 240, 0.18);
+  border-color: var(--rm-blue);
+}
+.item__check__box svg {
+  width: 14px;
+  height: 14px;
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.item__check input:checked + .item__check__box {
+  background: var(--rm-blue);
+  border-color: var(--rm-blue);
+}
+.item__check input:checked + .item__check__box svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+.item__text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--rm-ink);
+  font-weight: 400;
+  text-wrap: pretty;
+  transition: color 0.2s ease;
+}
+.item__note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--rm-gray-500);
+  font-weight: 300;
+}
+.item__note::before {
+  content: "·  ";
+  color: var(--rm-blue);
+  font-weight: 700;
+}
+.item.is-done .item__text {
+  color: var(--rm-gray-400);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--rm-gray-300);
+}
+.item.is-done .item__note {
+  color: var(--rm-gray-400);
+}
+
+/* ============================================================
+   Action bar
+   ============================================================ */
+.actions {
+  margin-top: clamp(28px, 4vw, 40px);
+  padding: 22px 24px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(0, 10, 19, 0.04);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.actions__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-family: var(--rm-font);
+  font-weight: 500;
+  font-size: 14px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--rm-ink);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn--ghost {
+  color: var(--rm-ink);
+  border-color: var(--rm-gray-300);
+}
+.btn--ghost:hover {
+  border-color: var(--rm-ink);
+}
+.btn--danger {
+  color: var(--rm-gray-600);
+  border-color: var(--rm-gray-300);
+}
+.btn--danger:hover {
+  color: #991b1b;
+  border-color: #991b1b;
+  background: #fee2e2;
+}
+.btn--primary {
+  background: var(--rm-blue);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(3, 127, 240, 0.28);
+}
+.btn--primary:hover {
+  background: var(--rm-blue-600);
+  box-shadow: 0 8px 24px rgba(3, 127, 240, 0.36);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer {
+  background: var(--rm-navy);
+  color: var(--rm-paper);
+  position: relative;
+  overflow: hidden;
+  margin-top: 80px;
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 360px;
+  height: 360px;
+  border-radius: 999px;
+  background: rgba(3, 127, 240, 0.35);
+  filter: blur(60px);
+  pointer-events: none;
+}
+.footer__inner {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 64px) clamp(20px, 5vw, 40px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer__title {
+  font-family: var(--rm-font);
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+.footer__title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 56px;
+  background: var(--rm-blue);
+}
+.footer__meta {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(230, 233, 236, 0.7);
+  text-align: right;
+}
+.footer__meta a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(3, 127, 240, 0.7);
+}
+
+/* ============================================================
+   Toast (confirmation feedback)
+   ============================================================ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 24px);
+  background: var(--rm-ink);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: 0 16px 40px rgba(0, 10, 19, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.toast .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--rm-blue);
+}
+
+/* ============================================================
+   Celebration (when 100%)
+   ============================================================ */
+.celebration {
+  margin-bottom: clamp(28px, 4vw, 40px);
+  padding: 22px 24px;
+  background: linear-gradient(135deg, #e8dcd0 0%, #4b8ac2 100%);
+  border-radius: 20px;
+  color: #fff;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: 0 8px 24px rgba(0, 10, 19, 0.08);
+}
+.celebration.is-visible { display: flex; }
+.celebration__title {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+  color: #fff;
+  margin: 0 0 4px;
+}
+.celebration__sub {
+  font-weight: 300;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+}
+.celebration__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* ============================================================
+   Mobile
+   ============================================================ */
+@media (max-width: 640px) {
+  .topbar__meta { display: none; }
+  .section__head {
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    padding: 18px 18px;
+  }
+  .section__chev { display: none; }
+  .section__title { font-size: 16px; }
+  .section__num { font-size: 17px; }
+  .items { padding: 4px 18px 18px; }
+  .progress { padding: 18px 20px; }
+  .progress__count { font-size: 22px; }
+  .actions { padding: 18px 20px; }
+  .actions__group { width: 100%; }
+  .actions__group:first-child .btn { flex: 1; justify-content: center; }
+  .btn--danger { width: 100%; justify-content: center; }
+}
+
+/* Print: clean simple layout */
+@media print {
+  body { background: #fff; }
+  .topbar, .footer, .actions, .toast, .celebration { display: none !important; }
+  .section { box-shadow: none; border: 1px solid var(--rm-gray-300); break-inside: avoid; }
+  .section__panel { grid-template-rows: 1fr !important; }
+  .section__chev { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a href="#" class="topbar__brand" aria-label="RM Digital">
+      <img src="assets/Logo.svg" alt="RM Digital" />
+    </a>
+    <div class="topbar__meta">Interno · <b>QA de entrega</b></div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> CHECKLIST INTERNO · QA</div>
+    <h1>Checklist de entrega de sites</h1>
+    <p class="lead">Use antes de entregar qualquer site para o cliente. <b style="color:var(--rm-ink); font-weight:700;">47 itens</b> distribuídos em 7 frentes — conteúdo, navegação, formulários, responsividade, performance, rastreamento e LGPD.</p>
+  </section>
+
+  <div class="progress" id="progress">
+    <div class="progress__head">
+      <div>
+        <div class="progress__count">
+          <span id="progressCount">0</span><span class="total"> de <span id="progressTotal">0</span></span>
+        </div>
+        <div class="progress__label" id="progressLabel">itens concluídos</div>
+      </div>
+      <div class="progress__pct" id="progressPct">0%</div>
+    </div>
+    <div class="progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress__bar__fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="celebration" id="celebration" role="status" aria-live="polite">
+    <div>
+      <p class="celebration__title">Tudo conferido. Pronto para entregar.</p>
+      <p class="celebration__sub">Vá em frente — todos os 47 itens estão marcados.</p>
+    </div>
+    <span class="celebration__badge">100% · QA OK</span>
+  </div>
+
+  <ol class="sections" id="sections" reversed style="list-style: none; padding: 0;"></ol>
+
+  <div class="actions">
+    <div class="actions__group">
+      <button type="button" class="btn btn--ghost" id="expandAll">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+        Expandir tudo
+      </button>
+      <button type="button" class="btn btn--ghost" id="collapseAll">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4-4 4 4"/></svg>
+        Recolher tudo
+      </button>
+    </div>
+    <div class="actions__group">
+      <button type="button" class="btn btn--danger" id="resetAll">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.5-3.8"/><path d="M2 2v3h3"/></svg>
+        Reiniciar checklist
+      </button>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <h2 class="footer__title">Bom QA.</h2>
+    <div class="footer__meta">
+      RM Digital · Checklist interno<br/>
+      <a href="https://agenciarmdigital.com.br" target="_blank" rel="noopener">agenciarmdigital.com.br</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="dot"></span>
+  <span id="toastText">Salvo</span>
+</div>
+
+<script>
+/* ============================================================
+   Data — sections + items
+   ============================================================ */
+const CHECKLIST = [
+  {
+    id: "conteudo",
+    title: "Conteúdo e textos",
+    items: [
+      { id: "c1", text: "Todos os textos revisados (sem lorem ipsum, erros de digitação ou placeholders)", note: "verificar títulos, subtítulos, parágrafos e CTAs" },
+      { id: "c2", text: "Nome da empresa, produto e serviços escritos corretamente" },
+      { id: "c3", text: "Endereço, telefone, e-mail e horários corretos e atualizados" },
+      { id: "c4", text: "CNPJ e informações legais preenchidos (quando aplicável)" },
+      { id: "c5", text: "Imagens sem marca d'água, esticadas ou com baixa resolução" },
+      { id: "c6", text: "Todos os preços, condições e planos conferidos com o cliente" },
+      { id: "c7", text: "Nenhuma seção vazia ou com conteúdo de demonstração visível" },
+    ],
+  },
+  {
+    id: "links",
+    title: "Links e navegação",
+    items: [
+      { id: "l1", text: "Todos os links do menu funcionando e apontando para a página correta" },
+      { id: "l2", text: "Links de redes sociais funcionando e abrindo o perfil certo" },
+      { id: "l3", text: "Botões de CTA com links corretos (WhatsApp, formulário, página de vendas)", note: "testar cada botão individualmente" },
+      { id: "l4", text: "Links de WhatsApp com número correto e mensagem de boas-vindas" },
+      { id: "l5", text: "Sem links quebrados (404) em todo o site" },
+      { id: "l6", text: "Links externos abrindo em nova aba (_blank)" },
+      { id: "l7", text: "Logo clicável redirecionando para a home" },
+      { id: "l8", text: "Âncoras de rolagem suave funcionando corretamente" },
+    ],
+  },
+  {
+    id: "formularios",
+    title: "Formulários",
+    items: [
+      { id: "f1", text: "Formulário de contato enviando e-mail para o destinatário correto" },
+      { id: "f2", text: "Campos obrigatórios com validação funcionando" },
+      { id: "f3", text: "Mensagem de sucesso exibida após envio" },
+      { id: "f4", text: "Mensagem de erro exibida quando o envio falha" },
+      { id: "f5", text: "Testado em desktop e mobile" },
+      { id: "f6", text: "Dados chegando no destino correto (e-mail, planilha, CRM)", note: "fazer um envio de teste real" },
+      { id: "f7", text: "reCAPTCHA ou proteção anti-spam configurada (quando aplicável)" },
+    ],
+  },
+  {
+    id: "responsivo",
+    title: "Responsividade",
+    items: [
+      { id: "r1", text: "Layout funcional em telas mobile (375px e 390px)", note: "testar no celular físico, não só no devtools" },
+      { id: "r2", text: "Layout funcional em tablet (768px)" },
+      { id: "r3", text: "Nenhum elemento vazando para fora da tela" },
+      { id: "r4", text: "Fonte legível em mobile (mínimo 14px)" },
+      { id: "r5", text: "Botões com tamanho de toque adequado (mínimo 44px)" },
+      { id: "r6", text: "Imagens não distorcidas em nenhum breakpoint" },
+      { id: "r7", text: "Menu mobile funcionando (hamburguer abrindo e fechando)" },
+    ],
+  },
+  {
+    id: "performance",
+    title: "Performance e técnico",
+    items: [
+      { id: "p1", text: "Site carregando em menos de 3 segundos em conexão normal", note: "usar PageSpeed Insights ou GTmetrix" },
+      { id: "p2", text: "Imagens otimizadas (WebP ou comprimidas, sem arquivos acima de 300kb)" },
+      { id: "p3", text: "Favicon configurado e aparecendo na aba do navegador" },
+      { id: "p4", text: "Título da página (title tag) preenchido corretamente para cada página" },
+      { id: "p5", text: "Meta description preenchida" },
+      { id: "p6", text: "HTTPS ativo (cadeado verde na URL)" },
+      { id: "p7", text: "Domínio personalizado configurado e funcionando" },
+      { id: "p8", text: "Sem erros no console do navegador (F12 > Console)" },
+    ],
+  },
+  {
+    id: "tracking",
+    title: "Rastreamento e analytics",
+    items: [
+      { id: "t1", text: "Google Analytics (GA4) instalado e recebendo dados" },
+      { id: "t2", text: "Meta Pixel instalado e disparando corretamente", note: "verificar com Meta Pixel Helper" },
+      { id: "t3", text: "Google Tag Manager configurado (quando aplicável)" },
+      { id: "t4", text: "Conversões principais configuradas (envio de formulário, clique em WhatsApp)" },
+      { id: "t5", text: "Google Search Console vinculado" },
+      { id: "t6", text: "Sitemap.xml gerado e enviado ao Search Console" },
+    ],
+  },
+  {
+    id: "lgpd",
+    title: "Aspectos legais e LGPD",
+    items: [
+      { id: "g1", text: "Banner de cookies implementado (quando aplicável)" },
+      { id: "g2", text: "Política de privacidade presente e linkada no footer" },
+      { id: "g3", text: "Termos de uso presentes (quando aplicável)" },
+      { id: "g4", text: "Textos de política gerados especificamente para o cliente (sem texto genérico)" },
+    ],
+  },
+];
+
+const STORAGE_KEY = "rm-checklist-sites:v1";
+const OPEN_KEY    = "rm-checklist-sites:open:v1";
+
+const CHECK_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg>';
+const CHEV_ICON  = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>';
+const CHECK_BADGE_ICON = '<svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg>';
+
+/* ============================================================
+   State
+   ============================================================ */
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) { return {}; }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function loadOpen() {
+  try {
+    const raw = localStorage.getItem(OPEN_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { [CHECKLIST[0].id]: true };
+}
+function saveOpen() {
+  try { localStorage.setItem(OPEN_KEY, JSON.stringify(openState)); } catch (e) {}
+}
+
+let state = loadState();
+let openState = loadOpen();
+
+/* ============================================================
+   Render
+   ============================================================ */
+const sectionsEl = document.getElementById("sections");
+sectionsEl.removeAttribute("reversed");
+
+const TOTAL = CHECKLIST.reduce((sum, s) => sum + s.items.length, 0);
+document.getElementById("progressTotal").textContent = TOTAL;
+
+function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+CHECKLIST.forEach((section, idx) => {
+  const li = document.createElement("li");
+  li.className = "section";
+  li.dataset.section = section.id;
+  if (openState[section.id]) li.classList.add("is-open");
+  li.setAttribute("data-screen-label", section.title);
+
+  const panelId = "panel-" + section.id;
+
+  li.innerHTML = `
+    <button class="section__head" type="button" aria-expanded="${!!openState[section.id]}" aria-controls="${panelId}">
+      <span class="section__num">${pad2(idx + 1)}</span>
+      <span class="section__title">${section.title}</span>
+      <span class="section__badge" data-badge>
+        ${CHECK_BADGE_ICON}
+        <span data-badge-text>0/${section.items.length}</span>
+      </span>
+      <span class="section__chev" aria-hidden="true">${CHEV_ICON}</span>
+    </button>
+    <div class="section__panel" id="${panelId}">
+      <div class="section__panel__inner">
+        <ul class="items">
+          ${section.items.map(item => `
+            <li class="item" data-item="${item.id}">
+              <label class="item__check">
+                <input type="checkbox" data-id="${item.id}" ${state[item.id] ? "checked" : ""} aria-label="${escapeAttr(item.text)}" />
+                <span class="item__check__box">${CHECK_ICON}</span>
+              </label>
+              <label class="item__body" for="" data-target="${item.id}">
+                <span class="item__text">${escapeHtml(item.text)}</span>
+                ${item.note ? `<span class="item__note">${escapeHtml(item.note)}</span>` : ""}
+              </label>
+            </li>
+          `).join("")}
+        </ul>
+      </div>
+    </div>
+  `;
+  sectionsEl.appendChild(li);
+});
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+}
+function escapeAttr(str) { return escapeHtml(str); }
+
+/* ============================================================
+   Interaction
+   ============================================================ */
+// Toggle section
+sectionsEl.addEventListener("click", (e) => {
+  const head = e.target.closest(".section__head");
+  if (head) {
+    const sec = head.closest(".section");
+    const id  = sec.dataset.section;
+    const willOpen = !sec.classList.contains("is-open");
+    sec.classList.toggle("is-open", willOpen);
+    head.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    openState[id] = willOpen;
+    saveOpen();
+    return;
+  }
+  // Click on item body label -> toggle the associated checkbox
+  const body = e.target.closest(".item__body");
+  if (body) {
+    const id = body.getAttribute("data-target");
+    const cb = sectionsEl.querySelector(`input[data-id="${id}"]`);
+    if (cb) {
+      cb.checked = !cb.checked;
+      cb.dispatchEvent(new Event("change", { bubbles: true }));
+      e.preventDefault();
+    }
+  }
+});
+
+// Item checkbox change
+sectionsEl.addEventListener("change", (e) => {
+  const cb = e.target.closest('input[type="checkbox"][data-id]');
+  if (!cb) return;
+  const id = cb.dataset.id;
+  if (cb.checked) state[id] = true;
+  else delete state[id];
+  saveState();
+  updateItemRow(id, cb.checked);
+  updateAll();
+});
+
+function updateItemRow(id, checked) {
+  const li = sectionsEl.querySelector(`.item[data-item="${id}"]`);
+  if (li) li.classList.toggle("is-done", checked);
+}
+
+function updateAll() {
+  let totalDone = 0;
+  CHECKLIST.forEach((section) => {
+    const done = section.items.filter(i => !!state[i.id]).length;
+    totalDone += done;
+
+    const sec = sectionsEl.querySelector(`.section[data-section="${section.id}"]`);
+    const isComplete = done === section.items.length;
+    sec.classList.toggle("is-complete", isComplete);
+
+    const badgeText = sec.querySelector("[data-badge-text]");
+    badgeText.textContent = isComplete ? "completo" : `${done}/${section.items.length}`;
+  });
+
+  // Global progress
+  const pct = TOTAL ? Math.round((totalDone / TOTAL) * 100) : 0;
+  document.getElementById("progressCount").textContent = totalDone;
+  document.getElementById("progressPct").textContent = pct + "%";
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.querySelector(".progress__bar").setAttribute("aria-valuenow", pct);
+
+  const label = document.getElementById("progressLabel");
+  label.textContent = totalDone === 1 ? "item concluído" : "itens concluídos";
+
+  const progressCard = document.getElementById("progress");
+  const isAllDone = totalDone === TOTAL && TOTAL > 0;
+  progressCard.classList.toggle("is-complete", isAllDone);
+  document.getElementById("celebration").classList.toggle("is-visible", isAllDone);
+}
+
+// Initialize "done" classes on items based on stored state
+function paintInitialItemStates() {
+  CHECKLIST.forEach(section => {
+    section.items.forEach(item => {
+      if (state[item.id]) updateItemRow(item.id, true);
+    });
+  });
+}
+
+paintInitialItemStates();
+updateAll();
+
+/* ============================================================
+   Action buttons
+   ============================================================ */
+document.getElementById("expandAll").addEventListener("click", () => {
+  CHECKLIST.forEach(s => openState[s.id] = true);
+  document.querySelectorAll(".section").forEach(sec => {
+    sec.classList.add("is-open");
+    sec.querySelector(".section__head").setAttribute("aria-expanded", "true");
+  });
+  saveOpen();
+});
+
+document.getElementById("collapseAll").addEventListener("click", () => {
+  CHECKLIST.forEach(s => openState[s.id] = false);
+  document.querySelectorAll(".section").forEach(sec => {
+    sec.classList.remove("is-open");
+    sec.querySelector(".section__head").setAttribute("aria-expanded", "false");
+  });
+  saveOpen();
+});
+
+document.getElementById("resetAll").addEventListener("click", () => {
+  const totalDone = Object.keys(state).length;
+  if (totalDone === 0) {
+    showToast("Nada para reiniciar");
+    return;
+  }
+  const ok = window.confirm(
+    "Reiniciar o checklist?\n\n" +
+    "Todos os " + totalDone + " itens marcados serão desmarcados. " +
+    "Esta ação não pode ser desfeita."
+  );
+  if (!ok) return;
+
+  state = {};
+  saveState();
+  document.querySelectorAll('input[type="checkbox"][data-id]').forEach(cb => {
+    cb.checked = false;
+  });
+  document.querySelectorAll(".item.is-done").forEach(li => li.classList.remove("is-done"));
+  updateAll();
+  showToast("Checklist reiniciado");
+});
+
+/* ============================================================
+   Toast
+   ============================================================ */
+let toastTimer = null;
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  document.getElementById("toastText").textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+}
+
+/* ============================================================
+   Keyboard: Space/Enter on a focused section head already works
+   (button default). Make sure custom checkboxes don't double-fire.
+   ============================================================ */
+</script>
+</body>
+</html>
